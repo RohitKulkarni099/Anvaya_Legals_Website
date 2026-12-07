@@ -152,24 +152,77 @@
 
         .navbar-brand {
             display: flex;
-            flex-direction: column;
-            line-height: 1.05;
-            color: var(--white) !important;
+            align-items: center;
+            justify-content: flex-start;
+            flex: 0 0 auto;
+            width: 0;
+            max-width: 0;
+            height: 46px;
+            max-height: 46px;
+            overflow: visible;
+            flex-shrink: 0;
+            margin-right: 0;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(-12px) scale(.94);
+            pointer-events: none;
+            transition: width .55s cubic-bezier(.2,.75,.25,1),
+                        max-width .55s cubic-bezier(.2,.75,.25,1),
+                        opacity .35s ease,
+                        transform .55s cubic-bezier(.2,.75,.25,1),
+                        margin-right .55s ease;
         }
 
-        .brand-main {
-            font-family: var(--heading-font);
-            font-size: 27px;
-            font-weight: 700;
-            letter-spacing: 3px;
+        .navbar.scrolled .navbar-brand {
+            width: 205px;
+            max-width: 205px;
+            height: 46px;
+            max-height: 46px;
+            overflow: visible;
+            margin-right: 12px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
         }
 
-        .brand-sub {
-            color: var(--gold-light);
-            font-size: 12px;
-            letter-spacing: 5px;
-            margin-top: 5px;
-            text-align: center;
+        .navbar-logo-image {
+            display: block;
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            object-position: left center;
+            mix-blend-mode: lighten;
+            transform: translateY(0);
+        }
+
+        .hero-logo-image {
+            display: block;
+            width: min(470px, 100%);
+            height: auto;
+            margin: 0 0 28px;
+            border: 0;
+            box-shadow: none;
+            mix-blend-mode: lighten;
+            animation: heroLogoReveal .9s cubic-bezier(.2,.75,.25,1) both;
+            transition: opacity .45s ease, transform .55s cubic-bezier(.2,.75,.25,1), visibility .45s ease;
+        }
+
+        body.is-scrolled .hero-logo-image {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-28px) scale(.94);
+            pointer-events: none;
+        }
+
+        @keyframes heroLogoReveal {
+            from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+        }
+
+        .team-support-row {
+            margin-top: 12px;
         }
 
         .navbar-nav {
@@ -1167,6 +1220,70 @@
             font-size: 13px;
         }
 
+        .panel-category-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .panel-category-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            min-width: 0;
+        }
+
+        .panel-category-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 22px 24px;
+            background: var(--navy);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .panel-category-heading h4 {
+            margin: 0 0 5px;
+            color: var(--white);
+            font-family: var(--heading-font);
+            font-size: 20px;
+        }
+
+        .panel-category-heading p {
+            margin: 0;
+            color: rgba(255,255,255,.72);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .panel-category-count {
+            flex: 0 0 auto;
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .3px;
+            white-space: nowrap;
+        }
+
+        .panel-category-list {
+            padding: 0 18px;
+        }
+
+        .panel-category-list .panel-list-item:last-child {
+            border-bottom: 0;
+        }
+
+        .panel-institution-copy {
+            min-width: 0;
+        }
+
+        .panel-list-item p {
+            color: var(--muted);
+            font-size: 11px;
+            margin: 4px 0 0;
+            line-height: 1.45;
+        }
+
         .panel-list-grid {
             border-top: 1px solid var(--border);
         }
@@ -1246,59 +1363,6 @@
             .panel-list-item:hover {
                 padding-left: 14px;
             }
-        }
-
-        /* INSIGHTS */
-
-        .insights-section {
-            background: var(--paper);
-        }
-
-        .insight-card {
-            height: 100%;
-            background: var(--white);
-            border: 1px solid var(--border);
-            transition: .35s ease;
-        }
-
-        .insight-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px rgba(20, 36, 58, .08);
-        }
-
-        .insight-icon {
-            height: 150px;
-            background: var(--navy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gold-light);
-            font-size: 42px;
-        }
-
-        .insight-content {
-            padding: 25px;
-        }
-
-        .insight-content h5 {
-            color: var(--navy);
-            font-family: var(--heading-font);
-            font-size: 20px;
-            margin-bottom: 12px;
-        }
-
-        .insight-content p {
-            color: var(--text);
-            font-size: 13px;
-            line-height: 1.8;
-            margin: 0;
-        }
-
-        .insight-note {
-            font-size: 11px;
-            color: var(--muted);
-            font-style: italic;
-            margin-top: 22px;
         }
 
         /* CONTACT */
@@ -1533,7 +1597,45 @@
 
         /* RESPONSIVE */
 
+        @media (max-width: 767px) {
+            .panel-category-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .panel-list-wrapper {
+                padding: 22px 16px;
+            }
+            .panel-category-heading {
+                padding: 18px 16px;
+            }
+            .panel-category-list {
+                padding: 0 12px;
+            }
+            .navbar.scrolled .navbar-brand {
+                width: 176px;
+                max-width: 176px;
+                height: 40px;
+                max-height: 40px;
+                overflow: visible;
+                margin-right: 8px;
+            }
+            .navbar-logo-image {
+                flex-basis: 100%;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
         @media (max-width: 991px) {
+            .navbar.scrolled .navbar-brand {
+                width: 176px;
+                max-width: 176px;
+                height: 40px;
+                max-height: 40px;
+                overflow: visible;
+                margin-right: 0;
+            }
+            .navbar-logo-image { flex-basis: 100%; width: 100%; height: 100%; }
             .navbar-collapse {
                 background: var(--navy-dark);
                 padding: 15px 20px 20px;
@@ -1589,6 +1691,11 @@
                 padding-top: 65px;
             }
 
+            .hero-logo-image {
+                width: min(390px, 100%);
+                margin-bottom: 24px;
+            }
+
             .hero h1 {
                 font-size: 39px;
             }
@@ -1641,6 +1748,8 @@
                 height: 290px;
             }
 
+            .team-support-row { margin-top: 4px; }
+
             .footer-bottom {
                 text-align: center;
             }
@@ -1651,9 +1760,14 @@
                 font-size: 34px;
             }
 
-            .brand-main {
-                font-size: 23px;
+            .navbar.scrolled .navbar-brand {
+                width: 164px;
+                max-width: 164px;
+                height: 38px;
+                max-height: 38px;
+                overflow: visible;
             }
+            .navbar-logo-image { flex-basis: 100%; width: 100%; height: 100%; }
 
             .btn-outline-light-custom {
                 margin-left: 0;
@@ -1691,9 +1805,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
 
-            <a class="navbar-brand" href="#home">
-                <span class="brand-main">ANVAYA</span>
-                <span class="brand-sub">अन्वय</span>
+            <a class="navbar-brand" href="#home" aria-label="Anvaya Legal home">
+                <img class="navbar-logo-image" src="https://d1flavq6qp8hh5.cloudfront.net/assets/Logo-Cl1f4Cmn.png" alt="Anvaya Legal">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
@@ -1710,7 +1823,6 @@
                     <li class="nav-item"><a class="nav-link" href="#team">OUR TEAM</a></li>
                     <li class="nav-item"><a class="nav-link" href="#panel-advocates">PANEL ADVOCATES</a></li>
                     <li class="nav-item"><a class="nav-link" href="#careers">CAREERS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#insights">INSIGHTS</a></li>
                     <li class="nav-item">
                         <a class="nav-link nav-contact" href="#contact">CONTACT US</a>
                     </li>
@@ -1723,12 +1835,7 @@
     <section class="hero" id="home">
         <div class="container">
             <div class="hero-content reveal">
-                <span class="hero-label">ANVAYA LEGAL</span>
-
-                <h1>
-                    Clarity in Law.<br>
-                    Confidence in <span>Business.</span>
-                </h1>
+                <img class="hero-logo-image" src="https://d1flavq6qp8hh5.cloudfront.net/assets/Logo-Cl1f4Cmn.png" alt="Anvaya Legal — Law, Strategy, Solutions">
 
                 <p>
                     Strategic legal counsel and practical solutions
@@ -1754,12 +1861,14 @@
             <span><i class="bi bi-diamond-fill"></i> Project Finance</span>
             <span><i class="bi bi-diamond-fill"></i> Corporate Advisory</span>
             <span><i class="bi bi-diamond-fill"></i> Legal Audits</span>
+            <span><i class="bi bi-diamond-fill"></i> Litigation</span>
 
             <span><i class="bi bi-diamond-fill"></i> Banking & Finance</span>
             <span><i class="bi bi-diamond-fill"></i> Real Estate</span>
             <span><i class="bi bi-diamond-fill"></i> Project Finance</span>
             <span><i class="bi bi-diamond-fill"></i> Corporate Advisory</span>
             <span><i class="bi bi-diamond-fill"></i> Legal Audits</span>
+            <span><i class="bi bi-diamond-fill"></i> Litigation</span>
         </div>
     </div>
 
@@ -2083,7 +2192,7 @@
 
             <div class="row g-4">
 
-                <div class="col-lg-3 col-md-6 reveal">
+                <div class="col-lg-4 col-md-6 reveal">
                     <div class="team-card">
                         <div class="team-image-wrap">
                             <img src="https://anvayalegal.co.in/assets/img/team/Ashok.jpg" alt="Ashok Kamble"
@@ -2160,7 +2269,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6 reveal delay-1">
+                <div class="col-lg-4 col-md-6 reveal delay-1">
                     <div class="team-card">
                         <div class="team-image-wrap">
                             <img src="https://anvayalegal.co.in/assets/img/team/trisha.jpg" alt="Trisha Kulkarni"
@@ -2230,7 +2339,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6 reveal delay-2">
+                <div class="col-lg-4 col-md-6 reveal delay-2">
                     <div class="team-card">
                         <div class="team-image-wrap">
                             <img src="https://anvayalegal.co.in/assets/img/team/himanshu.jpg" alt="Himanshu Shah"
@@ -2290,7 +2399,10 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6 reveal delay-3">
+            </div>
+
+            <div class="row g-4 team-support-row">
+                <div class="col-lg-4 col-md-6 offset-lg-2 reveal delay-1">
                     <div class="team-card">
                         <div class="team-image-wrap">
                             <img src="https://img.freepik.com/premium-photo/young-successful-businessman-sitting-workplace-office-background_926199-1043314.jpg"
@@ -2324,7 +2436,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6 reveal delay-3">
+                <div class="col-lg-4 col-md-6 reveal delay-2">
                     <div class="team-card">
                         <div class="team-image-wrap">
                             <img src="https://cdn.shopify.com/s/files/1/0291/6266/8110/files/charcoal-blazer-light-blue-shirt-first-impressions-fashion_1024x1024.png?v=1738881310"
@@ -2438,250 +2550,253 @@
 
             </div>
 
+            
             <div class="panel-list-wrapper reveal">
 
                 <div class="panel-list-heading">
                     <span class="section-tag">Institutional Network</span>
-
-                    <h3>Banking & Financial Institutions</h3>
-
+                    <h3>Banking &amp; Financial Institutions</h3>
                     <p>
-                        Illustrative institution list. Actual empanelment
-                        details are subject to confirmation.
+                        Financial institutions are grouped into Public, Private and Other sectors.
+                        This list is illustrative; actual empanelment details are subject to confirmation.
                     </p>
                 </div>
 
-                <div class="row g-0 panel-list-grid">
-
-                    <div class="col-lg-6">
-
+                <div class="panel-category-grid">
+                    
+                    <div class="panel-category-card">
+                        <div class="panel-category-heading">
+                            <div>
+                                <h4>Public</h4>
+                                <p>Public-sector and listed financial institutions</p>
+                            </div>
+                            <span class="panel-category-count">16 Institutions</span>
+                        </div>
+                        <div class="panel-category-list">
+                            
                         <div class="panel-list-item">
                             <span class="panel-number">01</span>
-                            <div>
-                                <h5>YES Bank Ltd</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">02</span>
-                            <div>
+                            <div class="panel-institution-copy">
                                 <h5>Union Bank of India</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">03</span>
-                            <div>
+                            <span class="panel-number">02</span>
+                            <div class="panel-institution-copy">
                                 <h5>UCO Bank</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">04</span>
-                            <div>
-                                <h5>Axis Finance Ltd</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">05</span>
-                            <div>
-                                <h5>Vivriti Capital Limited</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">06</span>
-                            <div>
+                            <span class="panel-number">03</span>
+                            <div class="panel-institution-copy">
                                 <h5>Bank of India</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">07</span>
-                            <div>
+                            <span class="panel-number">04</span>
+                            <div class="panel-institution-copy">
                                 <h5>Bank of Maharashtra</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
                         <div class="panel-list-item">
-                            <span class="panel-number">08</span>
-                            <div>
-                                <h5>Arka Fincap Limited</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">09</span>
-                            <div>
+                            <span class="panel-number">05</span>
+                            <div class="panel-institution-copy">
                                 <h5>State Bank of India</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">10</span>
-                            <div>
-                                <h5>SBM Bank</h5>
+                            <span class="panel-number">06</span>
+                            <div class="panel-institution-copy">
+                                <h5>Bank of Baroda</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">11</span>
-                            <div>
-                                <h5>Bank Of Baroda</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">12</span>
-                            <div>
+                            <span class="panel-number">07</span>
+                            <div class="panel-institution-copy">
                                 <h5>Canara Bank</h5>
                                 <p>Public Sector Bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
-                    </div>
-
-                    <div class="col-lg-6">
-
+                        <div class="panel-list-item">
+                            <span class="panel-number">08</span>
+                            <div class="panel-institution-copy">
+                                <h5>Punjab National Bank</h5>
+                                <p>Public Sector Bank</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">09</span>
+                            <div class="panel-institution-copy">
+                                <h5>NABFID</h5>
+                                <p>Government-owned development finance institution</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">10</span>
+                            <div class="panel-institution-copy">
+                                <h5>NARCL</h5>
+                                <p>Public-sector-backed asset reconstruction company</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">11</span>
+                            <div class="panel-institution-copy">
+                                <h5>Central Bank of India</h5>
+                                <p>Public Sector Bank</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">12</span>
+                            <div class="panel-institution-copy">
+                                <h5>EXIM Bank</h5>
+                                <p>Government-owned financial institution</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
                         <div class="panel-list-item">
                             <span class="panel-number">13</span>
-                            <div>
-                                <h5>Edelweiss Asset Reconstruction Company Limited</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">14</span>
-                            <div>
-                                <h5>STCI Finance Limited</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">15</span>
-                            <div>
-                                <h5>Punjab National Bank</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">16</span>
-                            <div>
-                                <h5>NABFID</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">17</span>
-                            <div>
+                            <div class="panel-institution-copy">
                                 <h5>IDBI Bank Ltd</h5>
-                                <p>Private Sector Bank</p>
+                                <p>Government and LIC-controlled bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
 
+                            
                         <div class="panel-list-item">
-                            <span class="panel-number">18</span>
-                            <div>
-                                <h5>NARCL</h5>
-                                <p>Private Sector Bank</p>
+                            <span class="panel-number">01</span>
+                            <div class="panel-institution-copy">
+                                <h5>YES Bank Ltd</h5>
+                                <p>Listed private sector bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">19</span>
-                            <div>
-                                <h5>Central Bank Of India</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">20</span>
-                            <div>
+                            <span class="panel-number">02</span>
+                            <div class="panel-institution-copy">
                                 <h5>Bajaj Finance Ltd</h5>
-                                <p>Private Sector Bank</p>
+                                <p>Listed non-bank finance company</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
                         <div class="panel-list-item">
-                            <span class="panel-number">21</span>
-                            <div>
-                                <h5>EXIM</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">22</span>
-                            <div>
-                                <h5>Jana Small Finance Bank limited</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">23</span>
-                            <div>
+                            <span class="panel-number">03</span>
+                            <div class="panel-institution-copy">
                                 <h5>HDFC Bank Ltd</h5>
-                                <p>Subject to confirmation</p>
+                                <p>Listed private sector bank</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
-                        <div class="panel-list-item">
-                            <span class="panel-number">24</span>
+                                                </div>
+                    </div><div class="panel-category-card">
+                        <div class="panel-category-heading">
                             <div>
+                                <h4>Private</h4>
+                                <p>Privately held financial institutions</p>
+                            </div>
+                            <span class="panel-category-count">6 Institutions</span>
+                        </div>
+                        <div class="panel-category-list">
+                            
+                        <div class="panel-list-item">
+                            <span class="panel-number">01</span>
+                            <div class="panel-institution-copy">
+                                <h5>Axis Finance Ltd</h5>
+                                <p>Non-bank finance company</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">02</span>
+                            <div class="panel-institution-copy">
+                                <h5>Vivriti Capital Limited</h5>
+                                <p>Private financial services company</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">03</span>
+                            <div class="panel-institution-copy">
+                                <h5>Arka Fincap Limited</h5>
+                                <p>Non-bank finance company</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">04</span>
+                            <div class="panel-institution-copy">
+                                <h5>SBM Bank</h5>
+                                <p>Private Sector Bank</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">05</span>
+                            <div class="panel-institution-copy">
+                                <h5>Edelweiss Asset Reconstruction Company Limited</h5>
+                                <p>Asset reconstruction company</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">06</span>
+                            <div class="panel-institution-copy">
+                                <h5>Jana Small Finance Bank Limited</h5>
+                                <p>Private Sector Bank</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        </div>
+                    </div><div class="panel-category-card">
+                        <div class="panel-category-heading">
+                            <div>
+                                <h4>Other</h4>
+                                <p>Specialized or unclassified entries</p>
+                            </div>
+                            <span class="panel-category-count">2 Institutions</span>
+                        </div>
+                        <div class="panel-category-list">
+                            
+                        <div class="panel-list-item">
+                            <span class="panel-number">01</span>
+                            <div class="panel-institution-copy">
+                                <h5>STCI Finance Limited</h5>
+                                <p>Specialized financial institution</p>
+                            </div>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                        <div class="panel-list-item">
+                            <span class="panel-number">02</span>
+                            <div class="panel-institution-copy">
                                 <h5>Other Financial Institutions</h5>
                                 <p>Subject to confirmation</p>
                             </div>
                             <i class="bi bi-arrow-up-right"></i>
                         </div>
-
+                        </div>
                     </div>
-
                 </div>
 
                 <div class="panel-disclaimer">
                     <i class="bi bi-info-circle me-2"></i>
-                    The following banks and financial institutions have confirmed empanelment relationships with Anvaya
-                    Legals.
+                    The following banks and financial institutions have confirmed empanelment relationships with Anvaya Legal.
                 </div>
 
             </div>
@@ -2712,79 +2827,6 @@
                 </a>
 
             </div>
-        </div>
-    </section>
-
-    <!-- INSIGHTS -->
-    <section class="insights-section" id="insights">
-        <div class="container">
-
-            <div class="text-center mb-5 reveal">
-                <span class="section-tag">Knowledge & Perspective</span>
-                <h2 class="section-title">Legal & Business <span>Insights</span></h2>
-                <div class="gold-line mx-auto"></div>
-                <p class="section-desc mx-auto" style="max-width:650px;">
-                    Explore key areas of legal practice that shape today's
-                    business and financial environment.
-                </p>
-            </div>
-
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6 reveal">
-                    <div class="insight-card">
-                        <div class="insight-icon">
-                            <i class="bi bi-bank2"></i>
-                        </div>
-                        <div class="insight-content">
-                            <h5>Banking & Financial Transactions</h5>
-                            <p>
-                                Understanding the legal framework behind lending,
-                                financing arrangements, security documentation
-                                and financial transactions.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 reveal delay-1">
-                    <div class="insight-card">
-                        <div class="insight-icon">
-                            <i class="bi bi-building"></i>
-                        </div>
-                        <div class="insight-content">
-                            <h5>Real Estate & Due Diligence</h5>
-                            <p>
-                                The importance of property title verification,
-                                legal documentation and due diligence in
-                                real estate transactions.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6 reveal delay-2">
-                    <div class="insight-card">
-                        <div class="insight-icon">
-                            <i class="bi bi-file-earmark-ruled"></i>
-                        </div>
-                        <div class="insight-content">
-                            <h5>Corporate & Project Documentation</h5>
-                            <p>
-                                Exploring the role of well-structured contracts
-                                and documentation in business and project
-                                development.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <p class="insight-note text-center">
-
-            </p>
-
         </div>
     </section>
 
@@ -2942,13 +2984,10 @@
     <!-- FOOTER -->
     <footer>
         <div class="container">
-
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
+            <div class="row g-4 align-items-start">
+                <div class="col-lg-7 col-md-6">
                     <div class="footer-brand">ANVAYA</div>
                     <div class="footer-brand-sub">अन्वय</div>
-
                     <p>
                         An Indian law firm providing practical and effective
                         legal solutions across Real Estate, Banking & Finance,
@@ -2956,32 +2995,7 @@
                     </p>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5>Quick Links</h5>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#practice">Practice Areas</a></li>
-                        <li><a href="#approach">Our Approach</a></li>
-                        <li><a href="#team">Our Team</a></li>
-                        <li><a href="#careers">Careers</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
-                    <h5>Practice Areas</h5>
-                    <ul class="footer-links">
-                        <li><a href="#practice">Banking & Finance</a></li>
-                        <li><a href="#practice">Real Estate</a></li>
-                        <li><a href="#practice">Project Finance</a></li>
-                        <li><a href="#practice">Legal Audits</a></li>
-                        <li><a href="#practice">Corporate Advisory</a></li>
-                        <li><a href="#practice">Dispute Resolution</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6 footer-contact">
+                <div class="col-lg-5 col-md-6 footer-contact">
                     <h5>Contact Us</h5>
                     <p>
                         <i class="bi bi-geo-alt me-2" style="color:#d0bc91;"></i>
@@ -2993,12 +3007,9 @@
                     </p>
                     <p>
                         <i class="bi bi-envelope me-2" style="color:#d0bc91;"></i>
-                        <a href="mailto:info@anvayalegal.co.in">
-                            info@anvayalegal.co.in
-                        </a>
+                        <a href="mailto:info@anvayalegal.co.in">info@anvayalegal.co.in</a>
                     </p>
                 </div>
-
             </div>
 
             <div class="footer-bottom">
@@ -3011,7 +3022,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
 
         <div class="disclaimer">
@@ -3068,12 +3078,15 @@
         const navbar = document.querySelector(".navbar");
 
         window.addEventListener("scroll", function () {
-            if (window.scrollY > 60) {
-                navbar.classList.add("scrolled");
-            } else {
-                navbar.classList.remove("scrolled");
-            }
+            const hasScrolled = window.scrollY > 60;
+            navbar.classList.toggle("scrolled", hasScrolled);
+            document.body.classList.toggle("is-scrolled", hasScrolled);
         });
+
+        // Set the correct logo state immediately if the page is refreshed mid-scroll.
+        const initialScrolled = window.scrollY > 60;
+        navbar.classList.toggle("scrolled", initialScrolled);
+        document.body.classList.toggle("is-scrolled", initialScrolled);
 
         // BACK TO TOP BUTTON
         const backToTop = document.getElementById("backToTop");

@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap"
         rel="stylesheet">
 
     <style>
@@ -157,56 +157,55 @@
             flex: 0 0 auto;
             width: 0;
             max-width: 0;
-            height: 46px;
-            max-height: 46px;
-            overflow: visible;
+            height: 48px;
+            overflow: hidden;
             flex-shrink: 0;
             margin-right: 0;
             padding: 0;
             opacity: 0;
-            transform: translateY(-12px) scale(.94);
+            transform: translateY(-8px);
             pointer-events: none;
-            transition: width .55s cubic-bezier(.2,.75,.25,1),
-                        max-width .55s cubic-bezier(.2,.75,.25,1),
-                        opacity .35s ease,
-                        transform .55s cubic-bezier(.2,.75,.25,1),
-                        margin-right .55s ease;
+            white-space: nowrap;
+            transition: width .5s cubic-bezier(.2, .75, .25, 1),
+                max-width .5s cubic-bezier(.2, .75, .25, 1),
+                opacity .3s ease,
+                transform .5s cubic-bezier(.2, .75, .25, 1),
+                margin-right .5s ease;
         }
 
         .navbar.scrolled .navbar-brand {
-            width: 205px;
-            max-width: 205px;
-            height: 46px;
-            max-height: 46px;
-            overflow: visible;
+            width: 210px;
+            max-width: 210px;
+            height: 54px;
             margin-right: 12px;
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
             pointer-events: auto;
         }
 
-        .navbar-logo-image {
+        .navbar-wordmark {
             display: block;
-            flex: 0 0 100%;
-            width: 100%;
-            height: 100%;
+            width: 202px;
             max-width: 100%;
+            height: auto;
+            max-height: 52px;
             object-fit: contain;
             object-position: left center;
-            mix-blend-mode: lighten;
-            transform: translateY(0);
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            filter: none;
         }
 
         .hero-logo-image {
             display: block;
-            width: min(470px, 100%);
+            width: min(380px, 88%);
             height: auto;
             margin: 0 0 28px;
             border: 0;
             box-shadow: none;
-            mix-blend-mode: lighten;
-            animation: heroLogoReveal .9s cubic-bezier(.2,.75,.25,1) both;
-            transition: opacity .45s ease, transform .55s cubic-bezier(.2,.75,.25,1), visibility .45s ease;
+            animation: heroLogoReveal .9s cubic-bezier(.2, .75, .25, 1) both;
+            transition: opacity .45s ease, transform .55s cubic-bezier(.2, .75, .25, 1), visibility .45s ease;
         }
 
         body.is-scrolled .hero-logo-image {
@@ -217,8 +216,17 @@
         }
 
         @keyframes heroLogoReveal {
-            from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(5px); }
-            to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(.97);
+                filter: blur(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
         }
 
         .team-support-row {
@@ -296,12 +304,82 @@
             position: relative;
             display: flex;
             align-items: center;
-            background:
-                linear-gradient(90deg, rgba(10, 22, 39, .94) 0%, rgba(10, 22, 39, .78) 48%, rgba(10, 22, 39, .27) 100%),
-                url("https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=2400&q=95");
-            background-size: cover;
-            background-position: center;
+            background: var(--navy-dark);
             overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Quiet, cinematic image rotation for the home hero */
+        .hero-slides {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: var(--navy-dark);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            filter: brightness(1.16) saturate(1.13) contrast(1.04);
+            transform: scale(1.045);
+            animation: heroSlideFade 18s ease-in-out infinite, heroSlideZoom 18s ease-out infinite;
+            will-change: opacity, transform;
+        }
+
+        .hero-slide:nth-child(1) {
+            animation-delay: 0s, 0s;
+            opacity: 1;
+        }
+
+        .hero-slide:nth-child(2) {
+            animation-delay: 6s, 6s;
+        }
+
+        .hero-slide:nth-child(3) {
+            animation-delay: 12s, 12s;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: linear-gradient(90deg,
+                    rgba(10, 22, 39, .84) 0%,
+                    rgba(10, 22, 39, .72) 34%,
+                    rgba(10, 22, 39, .38) 68%,
+                    rgba(10, 22, 39, .22) 100%),
+                linear-gradient(0deg, rgba(10, 22, 39, .24), transparent 46%);
+        }
+
+        @keyframes heroSlideFade {
+
+            0%,
+            32% {
+                opacity: 1;
+            }
+
+            38%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes heroSlideZoom {
+            from {
+                transform: scale(1.045);
+            }
+
+            to {
+                transform: scale(1.13);
+            }
         }
 
         .hero::after {
@@ -316,6 +394,19 @@
             box-shadow: 0 0 0 35px rgba(180, 154, 104, .04),
                 0 0 0 70px rgba(180, 154, 104, .03);
             pointer-events: none;
+            animation: heroHalo 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroHalo {
+            from {
+                transform: scale(.96);
+                opacity: .58;
+            }
+
+            to {
+                transform: scale(1.045);
+                opacity: .95;
+            }
         }
 
         .hero-content {
@@ -414,37 +505,106 @@
             background: rgba(180, 154, 104, .08);
         }
 
-        /* MOVING STRIP */
-
+        /* PREMIUM PRACTICE AREAS STRIP */
         .moving-strip {
-            background: var(--navy);
-            padding: 12px 0;
+            position: relative;
+            background: linear-gradient(110deg, #101f34 0%, #243b59 48%, #101f34 100%);
+            padding: 17px 0;
             overflow: hidden;
-            border-top: 1px solid rgba(180, 154, 104, .35);
-            border-bottom: 1px solid rgba(180, 154, 104, .35);
+            border-top: 1px solid rgba(208, 188, 145, .42);
+            border-bottom: 1px solid rgba(208, 188, 145, .42);
+            box-shadow: 0 10px 28px rgba(12, 25, 43, .18), inset 0 1px 0 rgba(255, 255, 255, .06);
+        }
+
+        .moving-strip>.moving-track::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -22%;
+            width: 18%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(244, 220, 164, .95), transparent);
+            animation: stripGlimmer 7s ease-in-out infinite;
+        }
+
+        @keyframes stripGlimmer {
+            0% {
+                left: -22%;
+                opacity: 0;
+            }
+
+            18% {
+                opacity: .9;
+            }
+
+            70%,
+            100% {
+                left: 110%;
+                opacity: 0;
+            }
+        }
+
+        .moving-strip::before,
+        .moving-strip::after {
+            content: "";
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            bottom: 0;
+            width: 70px;
+            pointer-events: none;
+        }
+
+        .moving-strip::before {
+            left: 0;
+            background: linear-gradient(90deg, #0c192b, transparent);
+        }
+
+        .moving-strip::after {
+            right: 0;
+            background: linear-gradient(270deg, #0c192b, transparent);
         }
 
         .moving-track {
             display: flex;
+            align-items: center;
             width: max-content;
-            animation: marquee 35s linear infinite;
+            animation: marquee 42s linear infinite;
+        }
+
+        .moving-strip:hover .moving-track {
+            animation-play-state: paused;
         }
 
         .moving-track span {
-            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            color: rgba(255, 255, 255, .92);
             font-family: var(--modern-font);
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 1.5px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
             text-transform: uppercase;
-            padding: 0 35px;
+            padding: 10px 23px;
+            margin: 0 9px;
             white-space: nowrap;
+            border: 1px solid rgba(224, 202, 155, .34);
+            border-radius: 3px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 3px 12px rgba(0, 0, 0, .08);
+            transition: border-color .3s ease, background .3s ease, transform .3s ease;
+        }
+
+        .moving-track span:hover {
+            border-color: rgba(244, 220, 164, .78);
+            background: rgba(255, 255, 255, .10);
+            transform: translateY(-2px);
         }
 
         .moving-track span i {
             color: var(--gold-light);
-            margin-right: 12px;
-            font-size: 12px;
+            margin-right: 11px;
+            font-size: 10px;
         }
 
         @keyframes marquee {
@@ -1251,7 +1411,7 @@
 
         .panel-category-heading p {
             margin: 0;
-            color: rgba(255,255,255,.72);
+            color: rgba(255, 255, 255, .72);
             font-size: 12px;
             line-height: 1.5;
         }
@@ -1362,6 +1522,461 @@
 
             .panel-list-item:hover {
                 padding-left: 14px;
+            }
+        }
+
+
+        /* INSTITUTION NETWORK - SPACIOUS CATEGORY SELECTOR */
+        .institution-network {
+            padding: 52px;
+        }
+
+        .institution-network .panel-list-heading {
+            max-width: 760px;
+            margin: 0 auto 30px;
+            text-align: center;
+        }
+
+        .institution-network .panel-list-heading .section-tag {
+            margin-bottom: 12px;
+        }
+
+        .institution-network .panel-list-heading h3 {
+            margin-bottom: 12px;
+            font-family: var(--heading-font);
+            color: var(--navy);
+            font-size: clamp(28px, 3vw, 38px);
+        }
+
+        .institution-network .panel-list-heading p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .institution-tabs {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            margin: 34px auto 0;
+            max-width: 980px;
+        }
+
+        .institution-tab {
+            width: 100%;
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 22px 30px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            background: linear-gradient(110deg, #fbfaf7, #fff);
+            color: var(--navy);
+            text-align: left;
+            font-family: var(--modern-font);
+            cursor: pointer;
+            transition: .28s ease;
+        }
+
+        .institution-tab:hover {
+            border-color: rgba(180, 154, 104, .75);
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(20, 36, 58, .08);
+        }
+
+        .institution-tab[aria-selected="true"] {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+            border-left-color: var(--gold-light);
+            box-shadow: 0 14px 30px rgba(20, 36, 58, .15);
+        }
+
+        .institution-tab-label {
+            flex: 1 1 auto;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: .25px;
+            line-height: 1.5;
+        }
+
+        .institution-tab-count {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(180, 154, 104, .55);
+            border-radius: 50%;
+            color: var(--gold-dark);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .institution-tab[aria-selected="true"] .institution-tab-count {
+            color: var(--gold-light);
+            border-color: rgba(208, 188, 145, .65);
+        }
+
+        .institution-tab::after {
+            content: "VIEW LIST  ↓";
+            display: block;
+            flex: 0 0 auto;
+            margin-left: 10px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        .institution-tab[aria-selected="true"]::after {
+            content: "CLOSE  ↑";
+            color: var(--gold-light);
+        }
+
+        .institution-panel {
+            width: 100%;
+            max-width: 980px;
+            margin: -2px auto 16px;
+            border: 1px solid var(--border);
+            background: var(--white);
+            box-shadow: 0 14px 35px rgba(20, 36, 58, .07);
+            transform-origin: top;
+            animation: institutionPanelIn .42s cubic-bezier(.2, .75, .25, 1) both;
+        }
+
+        .institution-panel[hidden] {
+            display: none !important;
+        }
+
+        @keyframes institutionPanelIn {
+            from {
+                opacity: 0;
+                transform: translateY(-12px) scaleY(.96);
+                clip-path: inset(0 0 100% 0);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scaleY(1);
+                clip-path: inset(0 0 0 0);
+            }
+        }
+
+        .institution-panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 26px 32px;
+            background: linear-gradient(105deg, var(--navy-dark), var(--navy-light));
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .institution-panel-kicker {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--gold-light);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .institution-panel-heading h4 {
+            margin: 0;
+            color: var(--white);
+            font-family: var(--heading-font);
+            font-size: 25px;
+        }
+
+        .institution-total {
+            flex: 0 0 auto;
+            padding: 9px 14px;
+            border: 1px solid rgba(208, 188, 145, .42);
+            color: var(--gold-light);
+            font-family: var(--modern-font);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .institution-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            list-style: none;
+            padding: 18px 32px 24px;
+            margin: 0;
+            column-gap: 44px;
+        }
+
+        .institution-row {
+            min-width: 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 17px 8px;
+            border-bottom: 1px solid #efede7;
+            transition: .22s ease;
+        }
+
+        .institution-row:hover {
+            padding-left: 14px;
+            background: #fcfbf8;
+        }
+
+        .institution-number {
+            flex: 0 0 30px;
+            color: var(--gold-dark);
+            font-family: var(--heading-font);
+            font-size: 16px;
+        }
+
+        .institution-name {
+            color: var(--navy);
+            font-family: var(--modern-font);
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.7;
+        }
+
+        .institution-empty-state {
+            min-height: 125px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            margin-top: 18px;
+            border: 1px dashed rgba(180, 154, 104, .55);
+            background: linear-gradient(135deg, #fbfaf7, #fff);
+            color: var(--muted);
+            font-family: var(--modern-font);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .2px;
+            text-align: center;
+        }
+
+        .institution-empty-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(180, 154, 104, .5);
+            color: var(--gold-dark);
+            font-size: 16px;
+        }
+
+        .institution-empty-state.is-hidden {
+            display: none;
+        }
+
+        @media (max-width: 991px) {
+            .institution-network {
+                padding: 38px 28px;
+            }
+
+            .institution-tabs {
+                gap: 13px;
+            }
+
+            .institution-tab {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .institution-network {
+                padding: 30px 16px;
+            }
+
+            .institution-tabs {
+                grid-template-columns: 1fr;
+                gap: 9px;
+                margin-top: 24px;
+            }
+
+            .institution-tab {
+                min-height: 74px;
+                padding: 16px 17px;
+                gap: 9px;
+            }
+
+            .institution-tab-label {
+                font-size: 13px;
+            }
+
+            .institution-tab-count {
+                width: 36px;
+                height: 36px;
+            }
+
+            .institution-tab::after {
+                font-size: 9px;
+            }
+
+            .institution-panel {
+                margin: -2px auto 12px;
+            }
+
+            .institution-panel-heading {
+                align-items: flex-start;
+                padding: 20px 18px;
+            }
+
+            .institution-panel-heading h4 {
+                font-size: 20px;
+            }
+
+            .institution-total {
+                padding: 7px 9px;
+                font-size: 9px;
+            }
+
+            .institution-list {
+                grid-template-columns: 1fr;
+                padding: 8px 17px 17px;
+            }
+
+            .institution-row {
+                padding: 14px 3px;
+            }
+
+            .institution-name {
+                font-size: 12px;
+            }
+        }
+
+        /* FIRST-VISIT BAR COUNCIL DISCLAIMER */
+        body.disclaimer-open {
+            overflow: hidden;
+        }
+
+        .disclaimer-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(7, 16, 29, .32);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+
+        .disclaimer-dialog {
+            width: min(900px, 100%);
+            max-height: min(88vh, 900px);
+            overflow-y: auto;
+            background: rgba(255, 255, 255, .97);
+            border: 1px solid rgba(208, 188, 145, .65);
+            box-shadow: 0 28px 90px rgba(0, 0, 0, .38);
+        }
+
+        .disclaimer-top {
+            padding: 27px 38px 22px;
+            text-align: center;
+            background: linear-gradient(110deg, var(--navy-dark), var(--navy-light));
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .disclaimer-brand {
+            color: var(--gold-light);
+            font-family: var(--heading-font);
+            font-size: 17px;
+            letter-spacing: 4px;
+        }
+
+        .disclaimer-top h2 {
+            margin: 8px 0 0;
+            color: var(--white);
+            font-family: var(--heading-font);
+            font-size: 30px;
+        }
+
+        .disclaimer-content {
+            padding: 28px 42px 10px;
+            color: #4d5866;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .disclaimer-content p {
+            margin-bottom: 16px;
+        }
+
+        .disclaimer-content ul {
+            padding-left: 22px;
+            margin: 0 0 18px;
+        }
+
+        .disclaimer-content li {
+            padding-left: 5px;
+            margin-bottom: 11px;
+        }
+
+        .disclaimer-footer {
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            justify-content: center;
+            padding: 18px 25px 25px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .92), #fff 25%);
+        }
+
+        .disclaimer-agree {
+            min-width: 190px;
+            padding: 14px 30px;
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: var(--navy-dark);
+            font-family: var(--modern-font);
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            transition: .25s ease;
+        }
+
+        .disclaimer-agree:hover {
+            background: var(--navy);
+            border-color: var(--navy);
+            color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            .disclaimer-overlay {
+                padding: 10px;
+            }
+
+            .disclaimer-dialog {
+                max-height: 94vh;
+            }
+
+            .disclaimer-top {
+                padding: 22px 18px 18px;
+            }
+
+            .disclaimer-top h2 {
+                font-size: 25px;
+            }
+
+            .disclaimer-content {
+                padding: 22px 20px 5px;
+                font-size: 12px;
+            }
+
+            .disclaimer-content ul {
+                padding-left: 18px;
             }
         }
 
@@ -1602,40 +2217,45 @@
                 grid-template-columns: 1fr;
                 gap: 18px;
             }
+
             .panel-list-wrapper {
                 padding: 22px 16px;
             }
+
             .panel-category-heading {
                 padding: 18px 16px;
             }
+
             .panel-category-list {
                 padding: 0 12px;
             }
+
             .navbar.scrolled .navbar-brand {
-                width: 176px;
-                max-width: 176px;
-                height: 40px;
-                max-height: 40px;
-                overflow: visible;
+                width: 170px;
+                max-width: 170px;
+                height: 46px;
                 margin-right: 8px;
             }
-            .navbar-logo-image {
-                flex-basis: 100%;
-                width: 100%;
-                height: 100%;
+
+            .navbar-wordmark {
+                width: 164px;
+                max-height: 44px;
             }
         }
 
         @media (max-width: 991px) {
             .navbar.scrolled .navbar-brand {
-                width: 176px;
-                max-width: 176px;
-                height: 40px;
-                max-height: 40px;
-                overflow: visible;
+                width: 170px;
+                max-width: 170px;
+                height: 46px;
                 margin-right: 0;
             }
-            .navbar-logo-image { flex-basis: 100%; width: 100%; height: 100%; }
+
+            .navbar-wordmark {
+                width: 164px;
+                max-height: 44px;
+            }
+
             .navbar-collapse {
                 background: var(--navy-dark);
                 padding: 15px 20px 20px;
@@ -1656,8 +2276,8 @@
                 margin: 10px 0 0;
             }
 
-            .hero {
-                background-position: 62% center;
+            .hero-slide {
+                object-position: 62% center;
             }
 
             .about-image {
@@ -1677,7 +2297,18 @@
             .hero {
                 height: 610px;
                 min-height: 610px;
-                background-position: 65% center;
+            }
+
+            .hero-slide {
+                object-position: 65% center;
+            }
+
+            .hero::before {
+                background: linear-gradient(90deg,
+                        rgba(10, 22, 39, .88) 0%,
+                        rgba(10, 22, 39, .76) 58%,
+                        rgba(10, 22, 39, .48) 100%),
+                    linear-gradient(0deg, rgba(10, 22, 39, .30), transparent 45%);
             }
 
             .hero::after {
@@ -1712,8 +2343,9 @@
             }
 
             .moving-track span {
-                font-size: 12px;
-                padding: 0 22px;
+                font-size: 10px;
+                padding: 9px 16px;
+                margin: 0 6px;
             }
 
             .about-image-wrap {
@@ -1748,7 +2380,9 @@
                 height: 290px;
             }
 
-            .team-support-row { margin-top: 4px; }
+            .team-support-row {
+                margin-top: 4px;
+            }
 
             .footer-bottom {
                 text-align: center;
@@ -1761,13 +2395,15 @@
             }
 
             .navbar.scrolled .navbar-brand {
-                width: 164px;
-                max-width: 164px;
-                height: 38px;
-                max-height: 38px;
-                overflow: visible;
+                width: 158px;
+                max-width: 158px;
+                height: 42px;
             }
-            .navbar-logo-image { flex-basis: 100%; width: 100%; height: 100%; }
+
+            .navbar-wordmark {
+                width: 152px;
+                max-height: 40px;
+            }
 
             .btn-outline-light-custom {
                 margin-left: 0;
@@ -1776,6 +2412,12 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
+            .hero::after,
+            .moving-strip>.moving-track::before {
+                animation: none !important;
+            }
+
             html {
                 scroll-behavior: auto;
             }
@@ -1790,7 +2432,46 @@
     </style>
 </head>
 
-<body>
+<body class="disclaimer-open">
+
+    <!-- BAR COUNCIL DISCLAIMER: USER MUST AGREE BEFORE VIEWING THE WEBSITE -->
+    <div class="disclaimer-overlay" id="disclaimerOverlay" role="dialog" aria-modal="true"
+        aria-labelledby="disclaimerTitle">
+        <div class="disclaimer-dialog">
+            <div class="disclaimer-top">
+                <div class="disclaimer-brand">ANVAYA LEGAL</div>
+                <h2 id="disclaimerTitle">Disclaimer</h2>
+            </div>
+            <div class="disclaimer-content">
+                <p>The rules of the Bar Council of India prohibit Anvaya Legal (the “Law firm”) from soliciting work or
+                    advertising in any manner. By clicking on the <strong>I AGREE</strong> button below, the user agrees
+                    and acknowledges that:</p>
+                <ul>
+                    <li>The user wishes to gain more information about the firm, its practice areas and its attorneys,
+                        for his/her own information and personal or professional use.</li>
+                    <li>The information is made available/provided to the user only on his/her specific request.</li>
+                    <li>Any information obtained or material downloaded from this website is completely at the users
+                        volition.</li>
+                    <li>Any transmission, receipt or use of this site is not intended to, and will not, create any
+                        lawyer-client relationship.</li>
+                    <li>None of the information contained on the website is in the nature of a legal opinion or
+                        otherwise amounts to any legal advice.</li>
+                    <li>This website is a resource for informational purposes only and though intended, is not promised
+                        or guaranteed, to be complete or updated. Anvaya Legal does not warrant that the information
+                        contained on this website is accurate or complete, and hereby disclaims any and all liability to
+                        any person for any loss or damage caused by errors or omissions, whether such errors or
+                        omissions result from negligence, accident or any other cause.</li>
+                    <li>The law firm is not liable for any consequence of any action taken by the user relying on
+                        material/information provided under this website. In cases where the user has any legal issues,
+                        he/she in all cases must seek independent legal advice.</li>
+                    <li>The content of this website is the Intellectual Property of the law firm.</li>
+                </ul>
+            </div>
+            <div class="disclaimer-footer">
+                <button class="disclaimer-agree" id="disclaimerAgree" type="button">I AGREE</button>
+            </div>
+        </div>
+    </div>
 
     <!-- PRELOADER -->
     <div id="preloader">
@@ -1806,7 +2487,9 @@
         <div class="container">
 
             <a class="navbar-brand" href="#home" aria-label="Anvaya Legal home">
-                <img class="navbar-logo-image" src="https://d1flavq6qp8hh5.cloudfront.net/assets/Logo-Cl1f4Cmn.png" alt="Anvaya Legal">
+                <img class="navbar-wordmark"
+                    src="data:image/png;base64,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"
+                    alt="ANVAYA LEGAL">
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
@@ -1833,9 +2516,16 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
+        <div class="hero-slides" aria-hidden="true">
+            <img class="hero-slide"
+                src="https://www.jrmcm.com/content/uploads/2021/03/Vinson-Elkins-Law-Office-NYC-0175-Web.jpg" alt="">
+            <img class="hero-slide" src="https://www.infraprimeplace.com/templates/template-1/about.png" alt="">
+            <img class="hero-slide" src="https://space-mint.com/assets/hero-carousel-office-ThKBBpBi.jpg" alt="">
+        </div>
         <div class="container">
             <div class="hero-content reveal">
-                <img class="hero-logo-image" src="https://d1flavq6qp8hh5.cloudfront.net/assets/Logo-Cl1f4Cmn.png" alt="Anvaya Legal — Law, Strategy, Solutions">
+                <img class="hero-logo-image" src="https://d1flavq6qp8hh5.cloudfront.net/assets/Logo-Cl1f4Cmn.png"
+                    alt="Anvaya Legal — Law, Strategy, Solutions">
 
                 <p>
                     Strategic legal counsel and practical solutions
@@ -2401,77 +3091,7 @@
 
             </div>
 
-            <div class="row g-4 team-support-row">
-                <div class="col-lg-4 col-md-6 offset-lg-2 reveal delay-1">
-                    <div class="team-card">
-                        <div class="team-image-wrap">
-                            <img src="https://img.freepik.com/premium-photo/young-successful-businessman-sitting-workplace-office-background_926199-1043314.jpg"
-                                alt="Nitesh Agarwal" loading="lazy">
-                        </div>
-                        <div class="team-info">
-                            <h5>Nitesh Agarwal</h5>
-                            <div class="role">Off-Counsel</div>
-                            <p>
-                                LL.B. – Mumbai University<br>
-                                PGDBM – Banking & Finance
-                            </p>
-                            <button class="team-more-btn" type="button" aria-expanded="false"
-                                aria-controls="profile-nitesh-agarwal" data-profile-toggle="profile-nitesh-agarwal">
-                                View Profile <i class="bi bi-arrow-down-right"></i>
-                            </button>
-                            <div class="team-profile-details" id="profile-nitesh-agarwal" hidden>
-                                <button class="team-profile-close" type="button" aria-label="Close profile"
-                                    data-profile-close="profile-nitesh-agarwal">
-                                    <i class="bi bi-x-lg"></i>
-                                </button>
-                                <span class="team-profile-label">Professional Profile</span>
-                                <h6>Nitesh Agarwal</h6>
-                                <div class="team-profile-role">Off-Counsel</div>
-                                <p>Off-Counsel at Anvaya Legal. The qualifications listed by the firm are LL.B. from
-                                    Mumbai University and PGDBM in Banking & Finance.</p>
-                                <div class="team-profile-qualification"><strong>Qualifications</strong><br>LL.B. –
-                                    Mumbai University; PGDBM – Banking & Finance</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="col-lg-4 col-md-6 reveal delay-2">
-                    <div class="team-card">
-                        <div class="team-image-wrap">
-                            <img src="https://cdn.shopify.com/s/files/1/0291/6266/8110/files/charcoal-blazer-light-blue-shirt-first-impressions-fashion_1024x1024.png?v=1738881310"
-                                alt="Roshan Patil" loading="lazy">
-                        </div>
-                        <div class="team-info">
-                            <h5>Roshan Patil</h5>
-                            <div class="role">Team Head</div>
-                            <p>
-                                LL.M. – Pune University<br>
-                                PGDBM – Banking Sector
-                            </p>
-                            <button class="team-more-btn" type="button" aria-expanded="false"
-                                aria-controls="profile-roshan-patil" data-profile-toggle="profile-roshan-patil">
-                                View Profile <i class="bi bi-arrow-down-right"></i>
-                            </button>
-                            <div class="team-profile-details" id="profile-roshan-patil" hidden>
-                                <button class="team-profile-close" type="button" aria-label="Close profile"
-                                    data-profile-close="profile-roshan-patil">
-                                    <i class="bi bi-x-lg"></i>
-                                </button>
-                                <span class="team-profile-label">Professional Profile</span>
-                                <h6>Roshan Patil</h6>
-                                <div class="team-profile-role">Team Head</div>
-                                <p>Team Head at Anvaya Legal. The qualifications listed by the firm are LL.M. from Pune
-                                    University and PGDBM in the Banking Sector.</p>
-                                <div class="team-profile-qualification"><strong>Qualifications</strong><br>LL.M. – Pune
-                                    University; PGDBM – Banking Sector</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
         </div>
     </section>
 
@@ -2550,255 +3170,266 @@
 
             </div>
 
-            
-            <div class="panel-list-wrapper reveal">
 
+            <div class="panel-list-wrapper reveal institution-network">
                 <div class="panel-list-heading">
-                    <span class="section-tag">Institutional Network</span>
-                    <h3>Banking &amp; Financial Institutions</h3>
-                    <p>
-                        Financial institutions are grouped into Public, Private and Other sectors.
-                        This list is illustrative; actual empanelment details are subject to confirmation.
-                    </p>
+                    <h3>Institutional Network</h3>
+                    <p>Select a category to view the corresponding institution list.</p>
                 </div>
 
-                <div class="panel-category-grid">
-                    
-                    <div class="panel-category-card">
-                        <div class="panel-category-heading">
-                            <div>
-                                <h4>Public</h4>
-                                <p>Public-sector and listed financial institutions</p>
-                            </div>
-                            <span class="panel-category-count">16 Institutions</span>
-                        </div>
-                        <div class="panel-category-list">
-                            
-                        <div class="panel-list-item">
-                            <span class="panel-number">01</span>
-                            <div class="panel-institution-copy">
-                                <h5>Union Bank of India</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">02</span>
-                            <div class="panel-institution-copy">
-                                <h5>UCO Bank</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">03</span>
-                            <div class="panel-institution-copy">
-                                <h5>Bank of India</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">04</span>
-                            <div class="panel-institution-copy">
-                                <h5>Bank of Maharashtra</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">05</span>
-                            <div class="panel-institution-copy">
-                                <h5>State Bank of India</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">06</span>
-                            <div class="panel-institution-copy">
-                                <h5>Bank of Baroda</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">07</span>
-                            <div class="panel-institution-copy">
-                                <h5>Canara Bank</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">08</span>
-                            <div class="panel-institution-copy">
-                                <h5>Punjab National Bank</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">09</span>
-                            <div class="panel-institution-copy">
-                                <h5>NABFID</h5>
-                                <p>Government-owned development finance institution</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">10</span>
-                            <div class="panel-institution-copy">
-                                <h5>NARCL</h5>
-                                <p>Public-sector-backed asset reconstruction company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">11</span>
-                            <div class="panel-institution-copy">
-                                <h5>Central Bank of India</h5>
-                                <p>Public Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">12</span>
-                            <div class="panel-institution-copy">
-                                <h5>EXIM Bank</h5>
-                                <p>Government-owned financial institution</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">13</span>
-                            <div class="panel-institution-copy">
-                                <h5>IDBI Bank Ltd</h5>
-                                <p>Government and LIC-controlled bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
+                <div class="institution-tabs" role="tablist" aria-label="Institution categories">
 
-                            
-                        <div class="panel-list-item">
-                            <span class="panel-number">01</span>
-                            <div class="panel-institution-copy">
-                                <h5>YES Bank Ltd</h5>
-                                <p>Listed private sector bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">02</span>
-                            <div class="panel-institution-copy">
-                                <h5>Bajaj Finance Ltd</h5>
-                                <p>Listed non-bank finance company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">03</span>
-                            <div class="panel-institution-copy">
-                                <h5>HDFC Bank Ltd</h5>
-                                <p>Listed private sector bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                                                </div>
-                    </div><div class="panel-category-card">
-                        <div class="panel-category-heading">
+                    <button class="institution-tab" type="button" id="tab-banks" role="tab" aria-selected="false"
+                        aria-controls="panel-banks" tabindex="0" data-institution-tab="banks">
+                        <span class="institution-tab-label">Banks &amp; Financial Institutions</span>
+                        <span class="institution-tab-count">20</span>
+                    </button>
+
+                    <div class="institution-panel" id="panel-banks" role="tabpanel" aria-labelledby="tab-banks" hidden>
+                        <div class="institution-panel-heading">
                             <div>
-                                <h4>Private</h4>
-                                <p>Privately held financial institutions</p>
+                                <span class="institution-panel-kicker">Institutional Network</span>
+                                <h4>Banks &amp; Financial Institutions</h4>
                             </div>
-                            <span class="panel-category-count">6 Institutions</span>
+                            <span class="institution-total">20 Institutions</span>
                         </div>
-                        <div class="panel-category-list">
-                            
-                        <div class="panel-list-item">
-                            <span class="panel-number">01</span>
-                            <div class="panel-institution-copy">
-                                <h5>Axis Finance Ltd</h5>
-                                <p>Non-bank finance company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">02</span>
-                            <div class="panel-institution-copy">
-                                <h5>Vivriti Capital Limited</h5>
-                                <p>Private financial services company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">03</span>
-                            <div class="panel-institution-copy">
-                                <h5>Arka Fincap Limited</h5>
-                                <p>Non-bank finance company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">04</span>
-                            <div class="panel-institution-copy">
-                                <h5>SBM Bank</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">05</span>
-                            <div class="panel-institution-copy">
-                                <h5>Edelweiss Asset Reconstruction Company Limited</h5>
-                                <p>Asset reconstruction company</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">06</span>
-                            <div class="panel-institution-copy">
-                                <h5>Jana Small Finance Bank Limited</h5>
-                                <p>Private Sector Bank</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        </div>
-                    </div><div class="panel-category-card">
-                        <div class="panel-category-heading">
-                            <div>
-                                <h4>Other</h4>
-                                <p>Specialized or unclassified entries</p>
-                            </div>
-                            <span class="panel-category-count">2 Institutions</span>
-                        </div>
-                        <div class="panel-category-list">
-                            
-                        <div class="panel-list-item">
-                            <span class="panel-number">01</span>
-                            <div class="panel-institution-copy">
-                                <h5>STCI Finance Limited</h5>
-                                <p>Specialized financial institution</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        <div class="panel-list-item">
-                            <span class="panel-number">02</span>
-                            <div class="panel-institution-copy">
-                                <h5>Other Financial Institutions</h5>
-                                <p>Subject to confirmation</p>
-                            </div>
-                            <i class="bi bi-arrow-up-right"></i>
-                        </div>
-                        </div>
+                        <ol class="institution-list">
+                            <li class="institution-row">
+                                <span class="institution-number">01</span>
+                                <span class="institution-name">Arka Fincap Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">02</span>
+                                <span class="institution-name">Axis Finance Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">03</span>
+                                <span class="institution-name">Bank of Baroda</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">04</span>
+                                <span class="institution-name">Bank of India</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">05</span>
+                                <span class="institution-name">Bank of Maharashtra</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">06</span>
+                                <span class="institution-name">Bajaj Finance Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">07</span>
+                                <span class="institution-name">Canara Bank</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">08</span>
+                                <span class="institution-name">Central Bank of India</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">09</span>
+                                <span class="institution-name">Export Import Bank of India</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">10</span>
+                                <span class="institution-name">IDBI Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">11</span>
+                                <span class="institution-name">Jana Small Finance Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">12</span>
+                                <span class="institution-name">Punjab National Bank</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">13</span>
+                                <span class="institution-name">RBL Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">14</span>
+                                <span class="institution-name">SBM Bank (India) Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">15</span>
+                                <span class="institution-name">State Bank of India</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">16</span>
+                                <span class="institution-name">STCI Finance Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">17</span>
+                                <span class="institution-name">UCO Bank</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">18</span>
+                                <span class="institution-name">Union Bank of India</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">19</span>
+                                <span class="institution-name">Vivriti Capital Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">20</span>
+                                <span class="institution-name">YES Bank Limited</span>
+                            </li>
+                        </ol>
                     </div>
+
+                    <button class="institution-tab" type="button" id="tab-others" role="tab" aria-selected="false"
+                        aria-controls="panel-others" tabindex="0" data-institution-tab="others">
+                        <span class="institution-tab-label">Others Institutions</span>
+                        <span class="institution-tab-count">05</span>
+                    </button>
+
+                    <div class="institution-panel" id="panel-others" role="tabpanel" aria-labelledby="tab-others"
+                        hidden>
+                        <div class="institution-panel-heading">
+                            <div>
+                                <span class="institution-panel-kicker">Institutional Network</span>
+                                <h4>Others Institutions</h4>
+                            </div>
+                            <span class="institution-total">5 Institutions</span>
+                        </div>
+                        <ol class="institution-list">
+                            <li class="institution-row">
+                                <span class="institution-number">01</span>
+                                <span class="institution-name">Edelweiss Asset Reconstruction Company Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">02</span>
+                                <span class="institution-name">Catalyst Trusteeship Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">03</span>
+                                <span class="institution-name">IDBI Trustee Services Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">04</span>
+                                <span class="institution-name">National Asset Reconstruction Company Limited
+                                    (NARCL)</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">05</span>
+                                <span class="institution-name">National Bank for Financing Infrastructure and
+                                    Development (NaBFID)</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <button class="institution-tab" type="button" id="tab-work" role="tab" aria-selected="false"
+                        aria-controls="panel-work" tabindex="0" data-institution-tab="work">
+                        <span class="institution-tab-label">We also work with</span>
+                        <span class="institution-tab-count">21</span>
+                    </button>
+
+                    <div class="institution-panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work" hidden>
+                        <div class="institution-panel-heading">
+                            <div>
+                                <span class="institution-panel-kicker">Institutional Network</span>
+                                <h4>We also work with</h4>
+                            </div>
+                            <span class="institution-total">21 Institutions</span>
+                        </div>
+                        <ol class="institution-list">
+                            <li class="institution-row">
+                                <span class="institution-number">01</span>
+                                <span class="institution-name">Aseem Infrastructure Finance Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">02</span>
+                                <span class="institution-name">Axis Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">03</span>
+                                <span class="institution-name">Bandhan Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">04</span>
+                                <span class="institution-name">CITIBANK N. A.</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">05</span>
+                                <span class="institution-name">CSB Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">06</span>
+                                <span class="institution-name">DBS Bank India Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">07</span>
+                                <span class="institution-name">Federal Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">08</span>
+                                <span class="institution-name">HDFC Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">09</span>
+                                <span class="institution-name">ICICI Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">10</span>
+                                <span class="institution-name">Indian Overseas Bank</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">11</span>
+                                <span class="institution-name">IndusInd Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">12</span>
+                                <span class="institution-name">JP Morgan Chase Bank, N.A.</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">13</span>
+                                <span class="institution-name">Kotak Mahindra Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">14</span>
+                                <span class="institution-name">Piramal Finance Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">15</span>
+                                <span class="institution-name">PNB Investment Services Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">16</span>
+                                <span class="institution-name">Saraswat Co-operative Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">17</span>
+                                <span class="institution-name">SBICAP Trustee Company Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">18</span>
+                                <span class="institution-name">Standard Chartered Bank</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">19</span>
+                                <span class="institution-name">SVC Co-operative Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">20</span>
+                                <span class="institution-name">The Karur Vysya Bank Limited</span>
+                            </li>
+                            <li class="institution-row">
+                                <span class="institution-number">21</span>
+                                <span class="institution-name">Vistra ITCL (India) Limited</span>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="institution-empty-state" id="institutionEmptyState" aria-live="polite">
+                    <span class="institution-empty-icon"><i class="bi bi-bank"></i></span>
+                    <span>Select a sector above to view institutions</span>
                 </div>
 
                 <div class="panel-disclaimer">
                     <i class="bi bi-info-circle me-2"></i>
-                    The following banks and financial institutions have confirmed empanelment relationships with Anvaya Legal.
+                    The categories and institution names are presented as provided for this website content.
                 </div>
-
             </div>
 
         </div>
@@ -3061,6 +3692,17 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <script>
+        // DISCLAIMER: the website remains blocked until the visitor agrees.
+        (function () {
+            const overlay = document.getElementById("disclaimerOverlay");
+            const agreeButton = document.getElementById("disclaimerAgree");
+            agreeButton.addEventListener("click", function () {
+                overlay.style.display = "none";
+                document.body.classList.remove("disclaimer-open");
+            });
+            agreeButton.focus();
+        })();
+
         // PRELOADER
         window.addEventListener("load", function () {
             const preloader = document.getElementById("preloader");
@@ -3187,6 +3829,53 @@
                 if (event.key === "Escape" && modal.classList.contains("is-open")) {
                     closeProfileModal();
                 }
+            });
+        })();
+
+
+        // INSTITUTION CATEGORY TABS - ALL LISTS CLOSED ON INITIAL LOAD
+        (function () {
+            const tabs = Array.from(document.querySelectorAll("[data-institution-tab]"));
+            const panels = tabs.map(function (tab) {
+                return document.getElementById(tab.getAttribute("aria-controls"));
+            });
+            const emptyState = document.getElementById("institutionEmptyState");
+
+            function activateTab(selectedTab) {
+                const shouldOpen = selectedTab.getAttribute("aria-selected") !== "true";
+                tabs.forEach(function (tab, index) {
+                    const isSelected = shouldOpen && tab === selectedTab;
+                    tab.setAttribute("aria-selected", isSelected ? "true" : "false");
+                    tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+                    if (panels[index]) panels[index].hidden = !isSelected;
+                });
+
+                if (emptyState) emptyState.classList.add("is-hidden");
+            }
+
+            tabs.forEach(function (tab, index) {
+                tab.addEventListener("click", function () {
+                    activateTab(tab);
+                });
+
+                tab.addEventListener("keydown", function (event) {
+                    let nextIndex = index;
+                    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+                        nextIndex = (index + 1) % tabs.length;
+                    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+                        nextIndex = (index - 1 + tabs.length) % tabs.length;
+                    } else if (event.key === "Home") {
+                        nextIndex = 0;
+                    } else if (event.key === "End") {
+                        nextIndex = tabs.length - 1;
+                    } else {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    tabs[nextIndex].focus();
+                    activateTab(tabs[nextIndex]);
+                });
             });
         })();
 
